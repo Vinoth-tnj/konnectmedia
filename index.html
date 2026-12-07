@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konnect Media Thiruvarur</title>
+    <!-- Browser Tab Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#FF2A3F',
+                            'red-hover': '#E02235',
+                            dark: '#0F172A',
+                            slate: '#475569',
+                            light: '#F8F9FA',
+                            card: '#FFFFFF',
+                            darkRed: '#D91B2F',
+                            cardDark: '#121827',
+                            cardBorder: '#1F293D',
+                            textMuted: '#94A3B8'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glow': '0 10px 30px -10px rgba(255, 42, 63, 0.35)',
+                        'glow-lg': '0 20px 40px -15px rgba(255, 42, 63, 0.45)',
+                        'glass': '0 8px 32px 0 rgba(15, 23, 42, 0.05)',
+                        'card-hover': '0 20px 40px -15px rgba(15, 23, 42, 0.08)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans bg-white text-brand-dark bg-grid-pattern antialiased selection:bg-brand-red selection:text-white relative overflow-x-hidden">
+
+    <!-- FLOATING GLASSMORPHISM HEADER -->
+    <header class="fixed top-4 inset-x-0 z-50 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="bg-white border border-slate-200/80 rounded-2xl px-6 py-3 flex items-center justify-between shadow-glass transition-all duration-300">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group shrink-0 focus:outline-none">
+                <div class="w-11 h-11 overflow-hidden flex items-center justify-center group-hover:scale-105 transition-transform shrink-0 bg-transparent border-0 shadow-none rounded-none">
+                    <img src="logo.png" alt="Konnect Media Logo" class="w-full h-full object-contain scale-150 mix-blend-multiply">
+                </div>
+                <div class="h-10 sm:h-11 w-44 sm:w-52 px-2 overflow-hidden flex items-center justify-center bg-transparent border-0 shadow-none rounded-none">
+                    <img src="text_logo.jpeg" alt="Konnect Media" class="w-full h-full object-contain mix-blend-multiply">
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#about-details" class="text-sm font-semibold text-brand-slate hover:text-brand-red transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-red hover:after:w-full after:transition-all">About</a>
+                <a href="#services" class="text-sm font-semibold text-brand-slate hover:text-brand-red transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-red hover:after:w-full after:transition-all">Services</a>
+                <a href="#our-works" class="text-sm font-semibold text-brand-slate hover:text-brand-red transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-red hover:after:w-full after:transition-all">Works</a>
+            </div>
+
+            <!-- CTA Button & Mobile Toggle -->
+            <div class="flex items-center gap-4">
+                <a href="#quote" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-brand-red hover:bg-brand-red-hover shadow-glow hover:shadow-glow-lg hover:-translate-y-0.5 transition-all">
+                    Free Consultation
+                </a>
+                <button id="mobile-menu-button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-brand-dark hover:bg-slate-100 transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden mt-2 p-4 bg-white border border-slate-200/80 rounded-2xl shadow-xl flex flex-col space-y-3">
+            <a href="#about-details" class="text-sm font-semibold text-brand-dark hover:text-brand-red p-2 rounded-lg hover:bg-slate-50">About</a>
+            <a href="#services" class="text-sm font-semibold text-brand-dark hover:text-brand-red p-2 rounded-lg hover:bg-slate-50">Services</a>
+            <a href="#our-works" class="text-sm font-semibold text-brand-dark hover:text-brand-red p-2 rounded-lg hover:bg-slate-50">Works</a>
+            <!-- Book a Call CTA -->
+            <div class="pt-2 border-t border-slate-200/80">
+                <a href="#quote" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-brand-red hover:opacity-95 shadow-sm transition">
+                    <span>Book a Call</span>
+                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="about" class="pt-36 pb-20 md:pt-44 md:pb-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="max-w-4xl space-y-8 text-center lg:text-left">
+            <!-- Headline -->
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-brand-dark leading-[1.1]">
+                Transforming Your Business to the <span class="gradient-text-red">Next Level.</span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-lg sm:text-xl text-brand-slate max-w-2xl font-normal leading-relaxed mx-auto lg:mx-0">
+                Konnect Media is a creative Digital Marketing and IT services agency helping brands stand out online with Targeted Meta ads , Creative AI videos, Eye-catching Poster Designs, that reach the right Audience and Drive Quality Leads.
+            </p>
+
+            <!-- Dual CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-bold text-white bg-brand-red hover:bg-brand-red-hover shadow-glow hover:shadow-glow-lg hover:-translate-y-0.5 transition-all gap-2">
+                    <span>Explore Our Services</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="#quote" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-bold text-brand-dark bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 shadow-sm hover:-translate-y-0.5 transition-all gap-2">
+                    <i data-lucide="phone" class="w-5 h-5 text-brand-red"></i>
+                    <span>Book a Call</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT KONNECT MEDIA -->
+    <section id="about-details" class="py-20 bg-gray-50 border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <div>
+                    <span class="text-brand-red font-extrabold uppercase tracking-widest text-xs">About Konnect Media</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight mt-2 mb-6">
+                        Why Choose Konnect Media?
+                    </h2>
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">1. Complete Digital Solutions Under One Roof 🚀</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                From Meta Ads and digital marketing to video editing, AI video creation, content creation, graphic design, website development, and mobile app development — we provide everything your business needs to build a powerful digital presence.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">2. Creativity Meets Technology 🎯</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                We combine creative ideas, modern AI technology, and smart marketing strategies to create engaging content, eye-catching designs, and high-performing campaigns that help your brand stand out from the competition.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">3. Focused on Your Business Growth 📈</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Your success is our priority. We focus on increasing brand awareness, reaching the right audience, generating quality leads, and turning potential customers into loyal clients through result-oriented digital solutions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative lg:sticky lg:top-28">
+                    <div class="bg-brand-dark rounded-3xl p-8 sm:p-10 text-white shadow-2xl relative overflow-hidden">
+                        <div class="absolute -right-10 -bottom-10 w-60 h-60 bg-brand-red/20 rounded-full blur-3xl"></div>
+                        <span class="text-brand-red font-extrabold uppercase tracking-widest text-xs">Our Promise</span>
+                        <h3 class="text-2xl sm:text-3xl font-black mt-2 mb-4">
+                            Konnect Media – Your Gain, Our Aim
+                        </h3>
+                        <p class="text-lg sm:text-xl font-bold text-gray-200 leading-relaxed mb-6">
+                            We Don't Just Build Brands. We Build Digital
+                        </p>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red flex-shrink-0"></i>
+                                Next-Gen AI Video Production & Cinematic Promotional Commercials
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red flex-shrink-0"></i>
+                                Targeted Meta Ads & Facebook/Instagram Marketing Strategies
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red flex-shrink-0"></i>
+                                Eye-catching Posters, Banners, Social Creatives & Brand Identity
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red flex-shrink-0"></i>
+                                Custom Web Applications, React Platforms & Cross-Platform Mobile Apps
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red flex-shrink-0"></i>
+                                Turnkey POS Machines (Hardware Included) + Retail Billing Systems
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR WORKS SECTION -->
+    <section id="our-works" class="py-24 bg-gray-50 border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-red font-extrabold uppercase tracking-widest text-xs">Our Works</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-gray-900 tracking-tight mt-2">
+                    Explore Our Creative Showcase
+                </h2>
+                <p class="text-gray-600 mt-4 text-base">
+                    Click a category card below to browse our works.
+                </p>
+            </div>
+
+            <!-- Category Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- AI Video Card -->
+                <button type="button" id="open-ai-videos-card" class="group text-left bg-white rounded-2xl border border-gray-200/80 hover:border-brand-red/40 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col focus:outline-none">
+                    <div class="h-56 w-full bg-slate-900 overflow-hidden relative">
+                        <img src="cards/aivideo.png" alt="AI Video Showcase" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-6 flex items-center justify-between gap-4 bg-white">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 group-hover:text-brand-red transition-colors">AI Video</h3>
+                            <p class="text-xs text-gray-500 mt-0.5">AI commercials, promos &amp; reels</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-red group-hover:translate-x-1 transition-transform">
+                            <span>View</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Poster Design Card -->
+                <button type="button" id="open-poster-designs-card" class="group text-left bg-white rounded-2xl border border-gray-200/80 hover:border-brand-red/40 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col focus:outline-none">
+                    <div class="h-56 w-full bg-slate-900 overflow-hidden relative">
+                        <img src="cards/poster.png" alt="Poster Design Showcase" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-6 flex items-center justify-between gap-4 bg-white">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 group-hover:text-brand-red transition-colors">Poster Design</h3>
+                            <p class="text-xs text-gray-500 mt-0.5">Promotional posters, banners &amp; creatives</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-red group-hover:translate-x-1 transition-transform">
+                            <span>View</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Meta Ads Card -->
+                <button type="button" id="open-meta-ads-card" class="group text-left bg-white rounded-2xl border border-gray-200/80 hover:border-brand-red/40 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col focus:outline-none">
+                    <div class="h-56 w-full bg-slate-900 overflow-hidden relative">
+                        <img src="cards/metaad.png" alt="Meta Ads Showcase" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-6 flex items-center justify-between gap-4 bg-white">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 group-hover:text-brand-red transition-colors">Meta Ads</h3>
+                            <p class="text-xs text-gray-500 mt-0.5">Targeted reach, creatives &amp; lead generation</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-red group-hover:translate-x-1 transition-transform">
+                            <span>View</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Dynamic Showcase Panel (Hidden until a card is clicked) -->
+            <div id="works-showcase-panel" class="hidden mt-12 bg-white rounded-3xl border border-gray-200 shadow-lg p-6 sm:p-10">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-gray-100">
+                    <div>
+                        <span id="works-panel-badge" class="text-[11px] font-extrabold uppercase tracking-widest text-brand-red bg-red-50 px-3 py-1 rounded-full">Showcase</span>
+                        <h3 id="works-panel-title" class="text-2xl sm:text-3xl font-black text-gray-900 mt-2"></h3>
+                    </div>
+                    <button type="button" id="close-works-panel" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 transition-colors">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                        <span>Close</span>
+                    </button>
+                </div>
+
+                <!-- AI Video View -->
+                <div id="ai-video-gallery" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Video 1 -->
+                    <div class="rounded-2xl overflow-hidden border border-gray-100 bg-gray-50 flex flex-col">
+                        <div class="aspect-[9/16] bg-black">
+                            <iframe id="yt-player-1" class="yt-ai-video w-full h-full" src="https://www.youtube.com/embed/xxilj8QZa1w?enablejsapi=1" title="Konnect Media AI Video 01" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="p-4 flex flex-col justify-between flex-1">
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-sm">Modern Jewellery AI Story</h4>
+                                <p class="text-xs text-gray-500 mt-1">Emotional father-daughter AI ad campaign.</p>
+                            </div>
+                            <a href="http://www.youtube.com/watch?v=xxilj8QZa1w" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-brand-red hover:underline mt-3">
+                                <span>Watch on YouTube</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Video 2 -->
+                    <div class="rounded-2xl overflow-hidden border border-gray-100 bg-gray-50 flex flex-col">
+                        <div class="aspect-[9/16] bg-black">
+                            <iframe id="yt-player-2" class="yt-ai-video w-full h-full" src="https://www.youtube.com/embed/dDrlt7cGboM?enablejsapi=1" title="Konnect Media AI Video 02" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="p-4 flex flex-col justify-between flex-1">
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-sm">Sheru Bhai &amp; Bharat TVS Promo</h4>
+                                <p class="text-xs text-gray-500 mt-1">High-energy AI commercial for two-wheeler sales.</p>
+                            </div>
+                            <a href="http://www.youtube.com/watch?v=dDrlt7cGboM" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-brand-red hover:underline mt-3">
+                                <span>Watch on YouTube</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Video 3 -->
+                    <div class="rounded-2xl overflow-hidden border border-gray-100 bg-gray-50 flex flex-col">
+                        <div class="aspect-[9/16] bg-black">
+                            <iframe id="yt-player-3" class="yt-ai-video w-full h-full" src="https://www.youtube.com/embed/VmHrtWyt6Eg?enablejsapi=1" title="Konnect Media AI Video 03" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="p-4 flex flex-col justify-between flex-1">
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-sm">Creative AI Offer Short</h4>
+                                <p class="text-xs text-gray-500 mt-1">Story-driven promotional AI short video.</p>
+                            </div>
+                            <a href="http://www.youtube.com/watch?v=VmHrtWyt6Eg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-brand-red hover:underline mt-3">
+                                <span>Watch on YouTube</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Video 4 -->
+                    <div class="rounded-2xl overflow-hidden border border-gray-100 bg-gray-50 flex flex-col">
+                        <div class="aspect-[9/16] bg-black">
+                            <iframe id="yt-player-4" class="yt-ai-video w-full h-full" src="https://www.youtube.com/embed/L9Cdd8rXMzk?enablejsapi=1" title="Konnect Media AI Video 04" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="p-4 flex flex-col justify-between flex-1">
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-sm">Karthigai Deepam Festive Ad</h4>
+                                <p class="text-xs text-gray-500 mt-1">Festive AI campaign highlighting seasonal offers.</p>
+                            </div>
+                            <a href="http://www.youtube.com/watch?v=L9Cdd8rXMzk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-brand-red hover:underline mt-3">
+                                <span>Watch on YouTube</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Video 5 -->
+                    <div class="rounded-2xl overflow-hidden border border-gray-100 bg-gray-50 flex flex-col">
+                        <div class="aspect-[9/16] bg-black">
+                            <iframe id="yt-player-5" class="yt-ai-video w-full h-full" src="https://www.youtube.com/embed/Sd-WGMmNlus?enablejsapi=1" title="Konnect Media AI Video 05" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="p-4 flex flex-col justify-between flex-1">
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-sm">Refurbished Laptop Offer Short</h4>
+                                <p class="text-xs text-gray-500 mt-1">Promotional AI short featuring 3-year warranty and wholesale laptop deals.</p>
+                            </div>
+                            <a href="http://www.youtube.com/watch?v=Sd-WGMmNlus" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-brand-red hover:underline mt-3">
+                                <span>Watch on YouTube</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Video 6 -->
+                    <div class="rounded-2xl overflow-hidden border border-gray-100 bg-gray-50 flex flex-col">
+                        <div class="aspect-[9/16] bg-black">
+                            <iframe id="yt-player-6" class="yt-ai-video w-full h-full" src="https://www.youtube.com/embed/Papa_OfvZXU?enablejsapi=1" title="Konnect Media AI Video 06" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="p-4 flex flex-col justify-between flex-1">
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-sm">Bharat TVS Thiruvarur Festive Offer</h4>
+                                <p class="text-xs text-gray-500 mt-1">Promotional video showcasing scooter offers, low down payment, silver coin, and EMI schemes.</p>
+                            </div>
+                            <a href="http://www.youtube.com/watch?v=Papa_OfvZXU" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-brand-red hover:underline mt-3">
+                                <span>Watch on YouTube</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- All Poster Designs View -->
+                <div id="poster-design-gallery" class="hidden space-y-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        <button type="button" data-poster-src="posters/1000084245.jpg" data-poster-title="Poster Design 01" class="poster-preview-btn group text-left rounded-2xl overflow-hidden border border-gray-200/80 hover:border-brand-red/40 bg-gray-50 hover:shadow-lg transition-all duration-300 flex flex-col focus:outline-none">
+                            <div class="aspect-[3/4] w-full bg-white overflow-hidden">
+                                <img src="posters/1000084245.jpg" alt="Poster Design 01" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="p-4 bg-white flex items-center justify-between gap-2">
+                                <span class="font-bold text-gray-900 text-sm">Poster Design 01</span>
+                                <span class="text-xs font-semibold text-brand-red">Preview</span>
+                            </div>
+                        </button>
+
+                        <button type="button" data-poster-src="posters/1000183164.jpg" data-poster-title="Poster Design 02" class="poster-preview-btn group text-left rounded-2xl overflow-hidden border border-gray-200/80 hover:border-brand-red/40 bg-gray-50 hover:shadow-lg transition-all duration-300 flex flex-col focus:outline-none">
+                            <div class="aspect-[3/4] w-full bg-white overflow-hidden">
+                                <img src="posters/1000183164.jpg" alt="Poster Design 02" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="p-4 bg-white flex items-center justify-between gap-2">
+                                <span class="font-bold text-gray-900 text-sm">Poster Design 02</span>
+                                <span class="text-xs font-semibold text-brand-red">Preview</span>
+                            </div>
+                        </button>
+
+                        <button type="button" data-poster-src="posters/1000203624.jpg" data-poster-title="Poster Design 03" class="poster-preview-btn group text-left rounded-2xl overflow-hidden border border-gray-200/80 hover:border-brand-red/40 bg-gray-50 hover:shadow-lg transition-all duration-300 flex flex-col focus:outline-none">
+                            <div class="aspect-[3/4] w-full bg-white overflow-hidden">
+                                <img src="posters/1000203624.jpg" alt="Poster Design 03" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="p-4 bg-white flex items-center justify-between gap-2">
+                                <span class="font-bold text-gray-900 text-sm">Poster Design 03</span>
+                                <span class="text-xs font-semibold text-brand-red">Preview</span>
+                            </div>
+                        </button>
+
+                        <button type="button" data-poster-src="posters/1000210076.jpg" data-poster-title="Poster Design 04" class="poster-preview-btn group text-left rounded-2xl overflow-hidden border border-gray-200/80 hover:border-brand-red/40 bg-gray-50 hover:shadow-lg transition-all duration-300 flex flex-col focus:outline-none">
+                            <div class="aspect-[3/4] w-full bg-white overflow-hidden">
+                                <img src="posters/1000210076.jpg" alt="Poster Design 04" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="p-4 bg-white flex items-center justify-between gap-2">
+                                <span class="font-bold text-gray-900 text-sm">Poster Design 04</span>
+                                <span class="text-xs font-semibold text-brand-red">Preview</span>
+                            </div>
+                        </button>
+
+                        <button type="button" data-poster-src="posters/1000216891.jpg" data-poster-title="Poster Design 05" class="poster-preview-btn group text-left rounded-2xl overflow-hidden border border-gray-200/80 hover:border-brand-red/40 bg-gray-50 hover:shadow-lg transition-all duration-300 flex flex-col focus:outline-none">
+                            <div class="aspect-[3/4] w-full bg-white overflow-hidden">
+                                <img src="posters/1000216891.jpg" alt="Poster Design 05" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="p-4 bg-white flex items-center justify-between gap-2">
+                                <span class="font-bold text-gray-900 text-sm">Poster Design 05</span>
+                                <span class="text-xs font-semibold text-brand-red">Preview</span>
+                            </div>
+                        </button>
+
+                        <button type="button" data-poster-src="posters/1000219378.jpg" data-poster-title="Poster Design 06" class="poster-preview-btn group text-left rounded-2xl overflow-hidden border border-gray-200/80 hover:border-brand-red/40 bg-gray-50 hover:shadow-lg transition-all duration-300 flex flex-col focus:outline-none">
+                            <div class="aspect-[3/4] w-full bg-white overflow-hidden">
+                                <img src="posters/1000219378.jpg" alt="Poster Design 06" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="p-4 bg-white flex items-center justify-between gap-2">
+                                <span class="font-bold text-gray-900 text-sm">Poster Design 06</span>
+                                <span class="text-xs font-semibold text-brand-red">Preview</span>
+                            </div>
+                        </button>
+
+                        <button type="button" data-poster-src="posters/1000249070.jpg" data-poster-title="Poster Design 07" class="poster-preview-btn group text-left rounded-2xl overflow-hidden border border-gray-200/80 hover:border-brand-red/40 bg-gray-50 hover:shadow-lg transition-all duration-300 flex flex-col focus:outline-none">
+                            <div class="aspect-[3/4] w-full bg-white overflow-hidden">
+                                <img src="posters/1000249070.jpg" alt="Poster Design 07" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="p-4 bg-white flex items-center justify-between gap-2">
+                                <span class="font-bold text-gray-900 text-sm">Poster Design 07</span>
+                                <span class="text-xs font-semibold text-brand-red">Preview</span>
+                            </div>
+                        </button>
+
+                        <button type="button" data-poster-src="posters/1000249277.jpg" data-poster-title="Poster Design 08" class="poster-preview-btn group text-left rounded-2xl overflow-hidden border border-gray-200/80 hover:border-brand-red/40 bg-gray-50 hover:shadow-lg transition-all duration-300 flex flex-col focus:outline-none">
+                            <div class="aspect-[3/4] w-full bg-white overflow-hidden">
+                                <img src="posters/1000249277.jpg" alt="Poster Design 08" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="p-4 bg-white flex items-center justify-between gap-2">
+                                <span class="font-bold text-gray-900 text-sm">Poster Design 08</span>
+                                <span class="text-xs font-semibold text-brand-red">Preview</span>
+                            </div>
+                        </button>
+
+                        <button type="button" data-poster-src="posters/1000250579.jpg" data-poster-title="Poster Design 09" class="poster-preview-btn group text-left rounded-2xl overflow-hidden border border-gray-200/80 hover:border-brand-red/40 bg-gray-50 hover:shadow-lg transition-all duration-300 flex flex-col focus:outline-none">
+                            <div class="aspect-[3/4] w-full bg-white overflow-hidden">
+                                <img src="posters/1000250579.jpg" alt="Poster Design 09" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="p-4 bg-white flex items-center justify-between gap-2">
+                                <span class="font-bold text-gray-900 text-sm">Poster Design 09</span>
+                                <span class="text-xs font-semibold text-brand-red">Preview</span>
+                            </div>
+                        </button>
+
+                        <button type="button" data-poster-src="posters/1000250951.jpg" data-poster-title="Poster Design 10" class="poster-preview-btn group text-left rounded-2xl overflow-hidden border border-gray-200/80 hover:border-brand-red/40 bg-gray-50 hover:shadow-lg transition-all duration-300 flex flex-col focus:outline-none">
+                            <div class="aspect-[3/4] w-full bg-white overflow-hidden">
+                                <img src="posters/1000250951.jpg" alt="Poster Design 10" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="p-4 bg-white flex items-center justify-between gap-2">
+                                <span class="font-bold text-gray-900 text-sm">Poster Design 10</span>
+                                <span class="text-xs font-semibold text-brand-red">Preview</span>
+                            </div>
+                        </button>
+
+                        <button type="button" data-poster-src="posters/1000250952.jpg" data-poster-title="Poster Design 11" class="poster-preview-btn group text-left rounded-2xl overflow-hidden border border-gray-200/80 hover:border-brand-red/40 bg-gray-50 hover:shadow-lg transition-all duration-300 flex flex-col focus:outline-none">
+                            <div class="aspect-[3/4] w-full bg-white overflow-hidden">
+                                <img src="posters/1000250952.jpg" alt="Poster Design 11" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="p-4 bg-white flex items-center justify-between gap-2">
+                                <span class="font-bold text-gray-900 text-sm">Poster Design 11</span>
+                                <span class="text-xs font-semibold text-brand-red">Preview</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Meta Ads View -->
+                <div id="meta-ads-gallery" class="hidden space-y-6">
+                    <!-- Ad 1 Header Strip -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-brand-red text-white shadow-sm">Ad 1</span>
+                        </div>
+                    </div>
+
+                    <!-- Main Metrics + Activity Breakdown -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                        <!-- Left 2 Columns: Primary KPI Cards -->
+                        <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div class="rounded-2xl border border-gray-200/80 bg-white p-6 shadow-sm flex flex-col justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Messaging conversations started</span>
+                                <p class="text-3xl sm:text-4xl font-black text-gray-900 mt-3">50</p>
+                            </div>
+
+                            <div class="rounded-2xl border border-gray-200/80 bg-white p-6 shadow-sm flex flex-col justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Viewers</span>
+                                <p class="text-3xl sm:text-4xl font-black text-gray-900 mt-3">9,652</p>
+                            </div>
+
+                            <div class="rounded-2xl border border-gray-200/80 bg-white p-6 shadow-sm flex flex-col justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Amount spent</span>
+                                <p class="text-3xl sm:text-4xl font-black text-gray-900 mt-3">&#8377;1,814.67</p>
+                            </div>
+
+                            <div class="rounded-2xl border border-gray-200/80 bg-white p-6 shadow-sm flex flex-col justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Cost per Messaging conversation started</span>
+                                <p class="text-3xl sm:text-4xl font-black text-brand-red mt-3">&#8377;36.29</p>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Activity Breakdown -->
+                        <div class="rounded-2xl border border-gray-200/80 bg-white p-6 shadow-sm flex flex-col justify-between space-y-5">
+                            <h4 class="text-base font-extrabold text-gray-900 border-b border-gray-100 pb-3">Activity</h4>
+
+                            <div class="space-y-4 text-sm">
+                                <div>
+                                    <div class="flex items-center justify-between text-gray-700 font-medium mb-1.5">
+                                        <span>Post engagements</span>
+                                        <span class="font-bold text-gray-900">3,764</span>
+                                    </div>
+                                    <div class="w-full h-2.5 rounded-full bg-gray-100 overflow-hidden">
+                                        <div class="h-full bg-teal-600 rounded-full" style="width: 100%;"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex items-center justify-between text-gray-700 font-medium mb-1.5">
+                                        <span>Link clicks</span>
+                                        <span class="font-bold text-gray-900">135</span>
+                                    </div>
+                                    <div class="w-full h-2.5 rounded-full bg-gray-100 overflow-hidden">
+                                        <div class="h-full bg-teal-600 rounded-full" style="width: 8%;"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex items-center justify-between text-gray-700 font-medium mb-1.5">
+                                        <span>Post reactions</span>
+                                        <span class="font-bold text-gray-900">40</span>
+                                    </div>
+                                    <div class="w-full h-2.5 rounded-full bg-gray-100 overflow-hidden">
+                                        <div class="h-full bg-teal-600 rounded-full" style="width: 3%;"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex items-center justify-between text-gray-700 font-medium mb-1.5">
+                                        <span>Post comments</span>
+                                        <span class="font-bold text-gray-900">3</span>
+                                    </div>
+                                    <div class="w-full h-2.5 rounded-full bg-gray-100 overflow-hidden">
+                                        <div class="h-full bg-teal-600 rounded-full" style="width: 1.5%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Conversion Highlight Card -->
+                    <div class="rounded-2xl bg-gradient-to-r from-brand-dark via-slate-900 to-rose-950 text-white p-5 sm:p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-brand-red/30">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-red text-white flex items-center justify-center shrink-0 shadow-glow">
+                                <i data-lucide="user-check" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-rose-300 block">Ad 1 Outcome</span>
+                                <p class="text-base sm:text-lg font-extrabold text-white mt-0.5">Leads convert into customer.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-baseline gap-2 sm:text-right bg-white/10 border border-white/15 rounded-xl px-5 py-3 self-start sm:self-center">
+                            <span class="text-3xl sm:text-4xl font-black text-white">23</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-rose-200">Converted</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            (function () {
+                const openAiBtn = document.getElementById('open-ai-videos-card');
+                const openPosterBtn = document.getElementById('open-poster-designs-card');
+                const openMetaBtn = document.getElementById('open-meta-ads-card');
+                const openWebBtn = document.getElementById('open-web-design-card');
+                const closePanelBtn = document.getElementById('close-works-panel');
+                const panel = document.getElementById('works-showcase-panel');
+                const panelBadge = document.getElementById('works-panel-badge');
+                const panelTitle = document.getElementById('works-panel-title');
+                const aiGallery = document.getElementById('ai-video-gallery');
+                const posterGallery = document.getElementById('poster-design-gallery');
+                const metaGallery = document.getElementById('meta-ads-gallery');
+                const webGallery = document.getElementById('web-design-gallery');
+
+                const showcaseConfig = {
+                    ai: {
+                        gallery: aiGallery,
+                        badge: 'AI Video',
+                        title: 'Our AI Videos'
+                    },
+                    poster: {
+                        gallery: posterGallery,
+                        badge: 'Poster Design',
+                        title: 'All Poster Designs'
+                    },
+                    meta: {
+                        gallery: metaGallery,
+                        badge: 'Meta Ads',
+                        title: 'Meta Ads Campaign Performance'
+                    },
+                    web: {
+                        gallery: webGallery,
+                        badge: 'Web Design',
+                        title: 'Web Design Showcase'
+                    }
+                };
+
+                function stopAllVideos() {
+                    if (!panel) return;
+                    panel.querySelectorAll('video').forEach(function (vid) {
+                        vid.pause();
+                    });
+                    panel.querySelectorAll('iframe').forEach(function (frame) {
+                        const currentSrc = frame.getAttribute('src');
+                        if (currentSrc) {
+                            frame.setAttribute('src', currentSrc);
+                        }
+                    });
+                }
+
+                function showShowcase(type) {
+                    const config = showcaseConfig[type];
+                    if (!panel || !config || !config.gallery) return;
+
+                    panel.classList.remove('hidden');
+
+                    Object.keys(showcaseConfig).forEach(function (key) {
+                        const targetGallery = showcaseConfig[key].gallery;
+                        if (targetGallery) {
+                            targetGallery.classList.add('hidden');
+                        }
+                    });
+
+                    if (type !== 'ai') {
+                        stopAllVideos();
+                    }
+
+                    config.gallery.classList.remove('hidden');
+                    if (panelBadge) panelBadge.textContent = config.badge;
+                    if (panelTitle) panelTitle.textContent = config.title;
+
+                    if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                        lucide.createIcons();
+                    }
+
+                    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+
+                if (openAiBtn) {
+                    openAiBtn.addEventListener('click', function () {
+                        showShowcase('ai');
+                    });
+                }
+
+                if (openPosterBtn) {
+                    openPosterBtn.addEventListener('click', function () {
+                        showShowcase('poster');
+                    });
+                }
+
+                if (openMetaBtn) {
+                    openMetaBtn.addEventListener('click', function () {
+                        showShowcase('meta');
+                    });
+                }
+
+                if (openWebBtn) {
+                    openWebBtn.addEventListener('click', function () {
+                        showShowcase('web');
+                    });
+                }
+
+                if (closePanelBtn && panel) {
+                    closePanelBtn.addEventListener('click', function () {
+                        panel.classList.add('hidden');
+                        stopAllVideos();
+                    });
+                }
+            })();
+        </script>
+    </section>
+
+    <!-- CORE SERVICES SECTION -->
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-red font-extrabold uppercase tracking-widest text-xs">Full-Spectrum Capabilities</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-gray-900 tracking-tight mt-2">
+                    AI Video Production, Marketing Growth & End-to-End Technology
+                </h2>
+                <p class="text-gray-600 mt-4 text-base">
+                    From producing high-end AI video commercials and running targeted ads to setting up physical billing hardware at your retail store.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 1. AI Video Production -->
+                <div class="bg-gray-50 hover:bg-white p-8 rounded-2xl border border-gray-100 hover:border-brand-red/30 transition-all duration-300 hover:shadow-xl group">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center mb-6 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                        <i data-lucide="video" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mt-3 mb-2">AI Video Generation & Commercials</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        Produce hyper-realistic AI video ads, product showcases, social media reels, and cinematic brand stories without the massive budget of traditional video shoots.
+                    </p>
+                    <ul class="text-xs text-gray-500 space-y-1.5 font-medium">
+                        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-600"></i> AI-Powered Commercial Video Ads</li>
+                        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-600"></i> Viral Reels & Product 3D Showcases</li>
+                        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-600"></i> Scriptwriting, Voiceover & Editing</li>
+                    </ul>
+                </div>
+
+                <!-- 2. Digital Marketing & Paid Ads -->
+                <div class="bg-gray-50 hover:bg-white p-8 rounded-2xl border border-gray-100 hover:border-brand-red/30 transition-all duration-300 hover:shadow-xl group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-red/10 text-brand-red flex items-center justify-center mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors">
+                        <i data-lucide="trending-up" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mt-3 mb-2">Digital Marketing & Paid Ads</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        Data-backed advertising on Meta (Facebook/Instagram), & YouTube. Targeted lead generation, conversion optimization, and retargeting.
+                    </p>
+                    <ul class="text-xs text-gray-500 space-y-1.5 font-medium">
+                        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-red"></i> Meta Ads & Retargeting</li>
+                        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-red"></i> Social Media Growth Strategy</li>
+                    </ul>
+                </div>
+
+                <!-- 3. Creative Poster & Branding Design -->
+                <div class="bg-gray-50 hover:bg-white p-8 rounded-2xl border border-gray-100 hover:border-brand-red/30 transition-all duration-300 hover:shadow-xl group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-red/10 text-brand-red flex items-center justify-center mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors">
+                        <i data-lucide="palette" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mt-3 mb-2">Poster Design & Branding</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        Stunning promotional posters, outdoor flex banners, social media creatives, flyers, logo design, and complete visual branding guidelines.
+                    </p>
+                    <ul class="text-xs text-gray-500 space-y-1.5 font-medium">
+                        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-red"></i> Commercial & Event Poster Design</li>
+                        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-red"></i> Flex Banners & Print Creatives</li>
+                        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-red"></i> Brand Guidelines & Logo Identity</li>
+                    </ul>
+                </div>
+
+                <!-- 4. Web Development & Web Apps -->
+                <div class="bg-gray-50 hover:bg-white p-8 rounded-2xl border border-gray-100 hover:border-brand-red/30 transition-all duration-300 hover:shadow-xl group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-red/10 text-brand-red flex items-center justify-center mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors">
+                        <i data-lucide="layout" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Web Sites & Web Applications</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        High-speed custom websites, React web apps, e-commerce stores, and corporate portals tailored for maximum lead conversions.
+                    </p>
+                    <ul class="text-xs text-gray-500 space-y-1.5 font-medium">
+                        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-red"></i> High-Converting Landing Pages</li>
+                        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-red"></i> Full-Stack React & Node Apps</li>
+                        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-red"></i> E-Commerce Stores & Payment Portals</li>
+                    </ul>
+                </div>
+
+                <!-- 5. POS Machine Complete Setup -->
+                <div class="bg-gray-50 hover:bg-white p-8 rounded-2xl border border-gray-100 hover:border-brand-red/30 transition-all duration-300 hover:shadow-xl group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-red/10 text-brand-red flex items-center justify-center mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors">
+                        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mt-3 mb-2">POS Machine Complete Turnkey</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        Complete POS setup for supermarkets, restaurants, and retail stores. Physical POS touchscreen device, thermal receipt printer, barcode scanner, and pre-installed billing software.
+                    </p>
+                    <ul class="text-xs text-gray-500 space-y-1.5 font-medium">
+                        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-red"></i> Touchscreen POS Terminal & Cash Drawer</li>
+                        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-red"></i> Thermal Printer & Barcode Scanner</li>
+                        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-red"></i> Inventory & Billing Software Installed</li>
+                    </ul>
+                </div>
+
+                <!-- 6. Complete Enterprise IT Services -->
+                <div class="bg-gray-50 hover:bg-white p-8 rounded-2xl border border-gray-100 hover:border-brand-red/30 transition-all duration-300 hover:shadow-xl group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-red/10 text-brand-red flex items-center justify-center mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors">
+                        <i data-lucide="server" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Complete IT Services & Infrastructure</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        End-to-end office networking, server setup, cloud backup solutions, cybersecurity, hardware maintenance, and annual IT support contracts.
+                    </p>
+                    <ul class="text-xs text-gray-500 space-y-1.5 font-medium">
+                        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-red"></i> Business Network & Wi-Fi Configuration</li>
+                        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-red"></i> Workstation Hardware & Maintenance</li>
+                        <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-red"></i> Annual Maintenance Contracts (AMC)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONSULTATION & SERVICE SELECTION FORM -->
+    <section id="quote" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-br from-brand-dark to-slate-900 rounded-3xl text-white p-8 sm:p-12 lg:p-16 shadow-2xl relative overflow-hidden">
+            <!-- Background Glow -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-red/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-3xl mb-12 space-y-3">
+                <span class="text-brand-red text-xs font-bold uppercase tracking-widest">Get Started</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Consultation & Service Request Form</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Select the services you need and share your details to schedule a consultation with our team.</p>
+            </div>
+
+            <form id="quote-form" class="space-y-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    
+                    <!-- Left Options Matrix -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <label class="block text-sm font-bold text-slate-300">Select Required Services:</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="service-options">
+                            
+                            <!-- AI Video Generation Option -->
+                            <label class="calc-opt p-4 rounded-xl border border-slate-700 bg-slate-800/60 text-left flex items-center justify-between hover:border-purple-500 transition-all cursor-pointer relative">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" name="service" value="AI Video Generation" class="service-check hidden">
+                                    <div>
+                                        <div class="font-bold text-sm text-white flex items-center gap-2">
+                                            AI Video Generation
+                                            <span class="text-[9px] bg-purple-500/20 text-purple-400 px-1.5 py-0.5 rounded font-bold">New</span>
+                                        </div>
+                                        <div class="text-xs text-slate-400">Cinematic Commercials & Reels</div>
+                                    </div>
+                                </div>
+                                <div class="w-5 h-5 rounded-md border border-slate-600 flex items-center justify-center check-box transition-all">
+                                    <svg class="w-3.5 h-3.5 text-white hidden check-icon" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                </div>
+                            </label>
+
+                            <!-- Digital Marketing Option -->
+                            <label class="calc-opt p-4 rounded-xl border border-slate-700 bg-slate-800/60 text-left flex items-center justify-between hover:border-brand-red transition-all cursor-pointer relative">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" name="service" value="Digital Marketing & Paid Ads" class="service-check hidden">
+                                    <div>
+                                        <div class="font-bold text-sm text-white">Digital Marketing & Ads</div>
+                                        <div class="text-xs text-slate-400">Meta Ads</div>
+                                    </div>
+                                </div>
+                                <div class="w-5 h-5 rounded-md border border-slate-600 flex items-center justify-center check-box transition-all">
+                                    <svg class="w-3.5 h-3.5 text-white hidden check-icon" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                </div>
+                            </label>
+
+                            <!-- Poster Design Option -->
+                            <label class="calc-opt p-4 rounded-xl border border-slate-700 bg-slate-800/60 text-left flex items-center justify-between hover:border-brand-red transition-all cursor-pointer relative">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" name="service" value="Poster Design & Branding" class="service-check hidden">
+                                    <div>
+                                        <div class="font-bold text-sm text-white">Poster Design & Branding</div>
+                                        <div class="text-xs text-slate-400">Banners & Social Creatives</div>
+                                    </div>
+                                </div>
+                                <div class="w-5 h-5 rounded-md border border-slate-600 flex items-center justify-center check-box transition-all">
+                                    <svg class="w-3.5 h-3.5 text-white hidden check-icon" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                </div>
+                            </label>
+
+                            <!-- POS Machine Setup Option -->
+                            <label class="calc-opt p-4 rounded-xl border border-slate-700 bg-slate-800/60 text-left flex items-center justify-between hover:border-brand-red transition-all cursor-pointer relative">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" name="service" value="POS Machine Turnkey Setup" class="service-check hidden">
+                                    <div>
+                                        <div class="font-bold text-sm text-white">POS Machine Turnkey Setup</div>
+                                        <div class="text-xs text-slate-400">Hardware & Software Included</div>
+                                    </div>
+                                </div>
+                                <div class="w-5 h-5 rounded-md border border-slate-600 flex items-center justify-center check-box transition-all">
+                                    <svg class="w-3.5 h-3.5 text-white hidden check-icon" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                </div>
+                            </label>
+
+                            <!-- Web Development Option -->
+                            <label class="calc-opt p-4 rounded-xl border border-slate-700 bg-slate-800/60 text-left flex items-center justify-between hover:border-brand-red transition-all cursor-pointer relative">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" name="service" value="Website Development" class="service-check hidden">
+                                    <div>
+                                        <div class="font-bold text-sm text-white">Website Development</div>
+                                        <div class="text-xs text-slate-400">Custom React / WordPress</div>
+                                    </div>
+                                </div>
+                                <div class="w-5 h-5 rounded-md border border-slate-600 flex items-center justify-center check-box transition-all">
+                                    <svg class="w-3.5 h-3.5 text-white hidden check-icon" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                </div>
+                            </label>
+
+                            <!-- Mobile Application Option -->
+                            <label class="calc-opt p-4 rounded-xl border border-slate-700 bg-slate-800/60 text-left flex items-center justify-between hover:border-brand-red transition-all cursor-pointer relative">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" name="service" value="Mobile Application" class="service-check hidden">
+                                    <div>
+                                        <div class="font-bold text-sm text-white">Mobile Application</div>
+                                        <div class="text-xs text-slate-400">iOS & Android App</div>
+                                    </div>
+                                </div>
+                                <div class="w-5 h-5 rounded-md border border-slate-600 flex items-center justify-center check-box transition-all">
+                                    <svg class="w-3.5 h-3.5 text-white hidden check-icon" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                </div>
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <!-- Right Contact Inputs -->
+                    <div class="lg:col-span-5 bg-slate-800/80 border border-slate-700/80 rounded-2xl p-6 sm:p-8 space-y-6">
+                        <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-4">Your Contact Details</h3>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label for="client-name" class="block text-xs font-bold text-slate-300 uppercase mb-1">Name *</label>
+                                <input id="client-name" name="name" type="text" required placeholder="Alex Morgan" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:outline-none focus:border-brand-red text-sm text-white">
+                            </div>
+                            <div>
+                                <label for="client-mobile" class="block text-xs font-bold text-slate-300 uppercase mb-1">Mobile Number *</label>
+                                <input id="client-mobile" name="mobile" type="tel" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:outline-none focus:border-brand-red text-sm text-white">
+                            </div>
+                            <div>
+                                <label for="client-email" class="block text-xs font-bold text-slate-300 uppercase mb-1">Email (Optional)</label>
+                                <input id="client-email" name="email" type="email" placeholder="alex@company.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:outline-none focus:border-brand-red text-sm text-white">
+                            </div>
+                            <div>
+                                <label for="client-comments" class="block text-xs font-bold text-slate-300 uppercase mb-1">Comments (Optional)</label>
+                                <textarea id="client-comments" name="comments" rows="3" placeholder="Tell us about your project, goals, or requirements..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:outline-none focus:border-brand-red text-sm text-white resize-none"></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-brand-red hover:bg-brand-red-hover shadow-glow transition-all gap-2">
+                            <span>Submit Consultation Request</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Success Alert -->
+                <div id="form-success" class="hidden p-4 bg-emerald-500/20 border border-emerald-500 text-emerald-300 rounded-xl text-center font-medium">
+                    🎉 Thank you! Your request has been successfully submitted. Our team will contact you within 2 hours.
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <footer id="footer" class="bg-brand-dark text-white border-t border-brand-cardBorder pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-brand-cardBorder">
+                
+                <div class="md:col-span-1">
+                    <div class="mb-4">
+                        <a href="#" class="inline-block focus:outline-none">
+                            <span class="block text-2xl font-black tracking-tight uppercase leading-none">
+                                <span class="text-brand-red">KONNECT</span>
+                                <span class="text-white">MEDIA</span>
+                            </span>
+                            <span class="block text-[10px] font-bold tracking-[0.22em] text-brand-textMuted uppercase mt-1.5">
+                                YOUR <span class="text-brand-red">GAIN</span> OUR <span class="text-brand-red">AIM</span>
+                            </span>
+                        </a>
+                    </div>
+                    <p class="text-xs text-brand-textMuted leading-relaxed mb-4">
+                        Your growth partner for AI Video Production, Meta Paid Ads, Graphic &amp; Poster Design, Custom Web Apps, POS Machine Setups &amp; Managed IT Services.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-sm text-white mb-4 uppercase tracking-wider">Core Services</h4>
+                    <ul class="space-y-2 text-xs text-brand-textMuted">
+                        <li><a href="#services" class="hover:text-white transition-colors">AI Video Generation</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Digital Marketing & Paid Ads</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Poster & Flex Banner Design</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Custom React Websites</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">POS Machine Turnkey Setup</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-sm text-white mb-4 uppercase tracking-wider">Navigation</h4>
+                    <ul class="space-y-2 text-xs text-brand-textMuted">
+                        <li><a href="#about-details" class="hover:text-white transition-colors">About Konnect Media</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#quote" class="hover:text-white transition-colors">Consultation Form</a></li>
+                        <li><a href="#our-works" class="hover:text-white transition-colors">Case Studies & Work</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-sm text-white mb-4 uppercase tracking-wider">Contact & Support</h4>
+                    <ul class="space-y-3 text-xs text-brand-textMuted">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-brand-red"></i>
+                            <a href="mailto:konnectmedia.thiruvarur@gmail.com" class="hover:text-white">konnectmedia.thiruvarur@gmail.com</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4 text-brand-red"></i>
+                            <a href="https://wa.me/919363092948" target="_blank" class="hover:text-white">+91 9363092948</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-brand-red"></i>
+                            <span>Thiruvarur, Tamil Nadu, India</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-brand-textMuted gap-4">
+                <p>&copy; 2026 Konnect Media. All rights reserved.</p>
+                <p>Your Gain Our Aim</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP CHAT WIDGET -->
+    <div id="whatsapp-widget" class="fixed bottom-6 right-6 z-50">
+        <div id="wa-popup" class="hidden mb-4 w-[320px] max-w-[calc(100vw-32px)] bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-100 transition-all duration-300 opacity-0 transform translate-y-4">
+            <div class="bg-[#075E54] text-white p-4 flex items-center justify-between">
+                <div>
+                    <h4 class="font-bold text-sm tracking-wide">Konnect Media Support</h4>
+                    <div class="flex items-center gap-1.5 text-xs text-emerald-200 mt-0.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Online</span>
+                    </div>
+                </div>
+                <button id="wa-close" aria-label="Close WhatsApp Chat" class="text-white/80 hover:text-white p-1 rounded-lg transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 bg-slate-50">
+                <div class="bg-white p-3.5 rounded-xl shadow-sm text-sm text-slate-700 space-y-1 border border-slate-100">
+                    <p class="font-medium text-slate-800">Hi there 👋</p>
+                    <p class="text-xs text-slate-500">How can I help you today with AI Videos or Ads?</p>
+                </div>
+                <button id="wa-chat-btn" class="w-full py-3 px-4 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-md transition-all">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M12.031 2c-5.514 0-9.999 4.486-9.999 10 0 1.763.459 3.481 1.332 4.994L2 22l5.129-1.346a9.96 9.96 0 004.902 1.346c5.514 0 10-4.486 10-10s-4.486-10-10-10zm0 18.2c-1.584 0-3.133-.42-4.487-1.217l-.322-.19-3.327.873.888-3.243-.208-.332A8.17 8.17 0 013.83 12c0-4.52 3.678-8.2 8.201-8.2 4.524 0 8.201 3.68 8.201 8.2 0 4.52-3.677 8.2-8.201 8.2z"/>
+                    </svg>
+                    <span>Chat on WhatsApp</span>
+                </button>
+            </div>
+        </div>
+
+        <button id="wa-float-btn" aria-label="WhatsApp Chat" class="w-14 h-14 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110 group relative ml-auto">
+            <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-red-500 rounded-full border-2 border-white"></span>
+            <svg class="w-7 h-7 fill-current group-hover:rotate-12 transition-transform duration-300" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- PASTE THE YOUTUBE SINGLE-PLAYBACK SCRIPT RIGHT HERE -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        let ytPlayers = [];
+
+        function onYouTubeIframeAPIReady() {
+            const iframes = document.querySelectorAll('.yt-ai-video');
+            iframes.forEach((iframe) => {
+                const player = new YT.Player(iframe.id, {
+                    events: {
+                        onStateChange: function (event) {
+                            // YT.PlayerState.PLAYING === 1
+                            if (event.data === YT.PlayerState.PLAYING) {
+                                ytPlayers.forEach((otherPlayer) => {
+                                    if (otherPlayer !== event.target && typeof otherPlayer.pauseVideo === 'function') {
+                                        otherPlayer.pauseVideo();
+                                    }
+                                });
+                            }
+                        }
+                    }
+                });
+                ytPlayers.push(player);
+            });
+        }
+    </script>
+
+    <!-- Poster Lightbox Modal -->
+    <div id="poster-lightbox" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+                <h4 id="poster-lightbox-title" class="font-bold text-gray-900 text-sm sm:text-base"></h4>
+                <button type="button" id="close-poster-lightbox" class="p-1.5 rounded-lg text-gray-600 hover:bg-gray-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="bg-slate-950 flex items-center justify-center p-4 max-h-[78vh]">
+                <img id="poster-lightbox-img" src="" alt="" class="max-h-[72vh] w-auto object-contain rounded-lg">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const lightbox = document.getElementById('poster-lightbox');
+            const lightboxImg = document.getElementById('poster-lightbox-img');
+            const lightboxTitle = document.getElementById('poster-lightbox-title');
+            const closeBtn = document.getElementById('close-poster-lightbox');
+
+            document.querySelectorAll('.poster-preview-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    if (!lightbox || !lightboxImg || !lightboxTitle) return;
+                    lightboxImg.src = btn.getAttribute('data-poster-src');
+                    lightboxImg.alt = btn.getAttribute('data-poster-title');
+                    lightboxTitle.textContent = btn.getAttribute('data-poster-title');
+                    lightbox.classList.remove('hidden');
+                });
+            });
+
+            function hideLightbox() {
+                if (!lightbox) return;
+                lightbox.classList.add('hidden');
+                if (lightboxImg) lightboxImg.src = '';
+            }
+
+            if (closeBtn) closeBtn.addEventListener('click', hideLightbox);
+            if (lightbox) {
+                lightbox.addEventListener('click', function (e) {
+                    if (e.target === lightbox) hideLightbox();
+                });
+            }
+        })();
+    </script>
+
+    <!-- External JavaScript -->
+    <script type="text/javascript" src="https://unpkg.com/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+    (function(){
+        emailjs.init("sKG3c62HEJIOJogB7");
+    })();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
